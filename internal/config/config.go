@@ -7,11 +7,16 @@ import (
 )
 
 const EmbeddingsServiceURLEnv = "EMBEDDINGS_SERVICE_URL"
+const EmbeddingsRPCServerEnv = "EMBEDDINGS_RPC_SERVER"
 
-var ErrMissingEmbeddingsServiceURL = errors.New("missing embeddings service URL")
+var (
+	ErrMissingEmbeddingsServiceURL = errors.New("missing embeddings service URL")
+	ErrMissingEmbeddingsRPCServer  = errors.New("missing embeddings RPC server")
+)
 
 type Config struct {
 	EmbeddingsServiceURL string
+	EmbeddingsRPCServer  string
 }
 
 func Load() (Config, error) {
@@ -20,7 +25,13 @@ func Load() (Config, error) {
 		return Config{}, ErrMissingEmbeddingsServiceURL
 	}
 
+	embeddingsRPCServer := strings.TrimSpace(os.Getenv(EmbeddingsRPCServerEnv))
+	if embeddingsRPCServer == "" {
+		return Config{}, ErrMissingEmbeddingsRPCServer
+	}
+
 	return Config{
 		EmbeddingsServiceURL: embeddingsServiceURL,
+		EmbeddingsRPCServer:  embeddingsRPCServer,
 	}, nil
 }
