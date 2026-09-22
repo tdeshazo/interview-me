@@ -1,0 +1,59 @@
+min_usage_version "6.7.1"
+
+name "Interview Me"
+bin "interview-me"
+about "Serve the authenticated interview retrieval API"
+repository "https://github.com/tdeshazo/interview-me"
+long_about #"""
+Start the Interview Me HTTP API and connect it to PostgreSQL and the embeddings
+service. Configuration is read from the process environment after loading a
+`.env` file from the working directory; existing environment variables take
+precedence over values in `.env`.
+"""#
+
+unknown_flags "error"
+disable_help_flag #true
+disable_help_subcommand #true
+disable_version_flag #true
+
+exit_code 0 "the server shut down cleanly"
+exit_code 1 "configuration, dependency, startup, or shutdown failed"
+
+config {
+  source "dotenv" name=".env file" doc_hint="`{key}` in `.env`"
+
+  prop "database_url" type="string" optional=#false help="PostgreSQL connection string" {
+    env "DATABASE_URL"
+    source "dotenv" "DATABASE_URL"
+  }
+
+  prop "embeddings_service_url" type="url" optional=#false help="Base URL of the embeddings HTTP service" {
+    env "EMBEDDINGS_SERVICE_URL"
+    source "dotenv" "EMBEDDINGS_SERVICE_URL"
+  }
+
+  prop "embeddings_rpc_server" type="string" optional=#false help="Host and port of the embeddings gRPC service" {
+    env "EMBEDDINGS_RPC_SERVER"
+    source "dotenv" "EMBEDDINGS_RPC_SERVER"
+  }
+
+  prop "http_addr" type="string" default=":8080" help="Address on which the HTTP API listens" {
+    env "HTTP_ADDR"
+    source "dotenv" "HTTP_ADDR"
+  }
+
+  prop "jwt_secret" type="string" optional=#false help="Secret used to sign and verify authentication tokens" {
+    env "JWT_SECRET"
+    source "dotenv" "JWT_SECRET"
+  }
+
+  prop "bootstrap_admin_email" type="option<string>" help="Email address of the optional administrator created at startup" {
+    env "BOOTSTRAP_ADMIN_EMAIL"
+    source "dotenv" "BOOTSTRAP_ADMIN_EMAIL"
+  }
+
+  prop "bootstrap_admin_password" type="option<string>" help="Password for the optional administrator; required with bootstrap_admin_email" {
+    env "BOOTSTRAP_ADMIN_PASSWORD"
+    source "dotenv" "BOOTSTRAP_ADMIN_PASSWORD"
+  }
+}
