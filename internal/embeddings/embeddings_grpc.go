@@ -1,11 +1,11 @@
-package emeddings
+package embeddings
 
 import (
 	"context"
 	"errors"
 	"fmt"
 
-	"github.com/tdeshazo/interview-me/internal/emeddings/pb"
+	"github.com/tdeshazo/interview-me/internal/embeddings/pb"
 )
 
 var ErrMissingGRPCClient = errors.New("missing embeddings gRPC client")

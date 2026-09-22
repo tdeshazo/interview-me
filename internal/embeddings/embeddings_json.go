@@ -1,4 +1,4 @@
-package emeddings
+package embeddings
 
 import (
 	"bytes"

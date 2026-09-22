@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "skills": {
+    "golang": {
+      "source": "saisudhir14/golang-agent-skill",
+      "sourceType": "github",
+      "computedHash": "9b51b75f48443bd04c8a34774aa0ba600eb78f2b6653f3673f38105a41e0e417"
+    },
+    "paradedb-skill": {
+      "source": "paradedb/agent-skills",
+      "sourceType": "github",
+      "computedHash": "7045a6e531ab5b35de1dfbbed1e8e66b12946c0d2521f145666a3bc3534f1a5d"
+    },
+    "rag-implementation": {
+      "source": "wshobson/agents",
+      "sourceType": "github",
+      "computedHash": "fcf8874b44501e34362a3c31e231f922f3ea1376c8afaf92e8550f88287e1ca2"
+    },
+    "sqlc": {
+      "source": "kalbasit/ncps",
+      "sourceType": "github",
+      "computedHash": "b9f3e7f2b04284d777511f3b750df825663e52726658c29160b176419245ee65"
+    }
+  }
+}

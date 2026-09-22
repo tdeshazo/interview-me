@@ -1,4 +1,4 @@
-package emeddings
+package embeddings
 
 import (
 	"context"
@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/tdeshazo/interview-me/internal/emeddings/pb"
+	"github.com/tdeshazo/interview-me/internal/embeddings/pb"
 	"google.golang.org/grpc"
 )
 
