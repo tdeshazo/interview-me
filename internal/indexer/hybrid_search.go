@@ -18,6 +18,19 @@ const (
 	defaultHybridSearchRRFK           = 60
 	maxHybridSearchLimit              = 20
 	maxHybridSearchCandidateLimit     = 100
+	// Conservative cutoff for the current all-MiniLM-L6-v2 model. This only
+	// rejects queries far from every semantic candidate; it is not an
+	// answerability score.
+	maxRelevantSemanticDistance = 0.75
+)
+
+type SearchStatus string
+
+const (
+	SearchStatusOutOfScope         SearchStatus = "out_of_scope"
+	SearchStatusNeedsEvidence      SearchStatus = "needs_evidence_check"
+	SearchStatusNoRelevantMaterial SearchStatus = "no_relevant_material"
+	SearchStatusUncalibrated       SearchStatus = "uncalibrated_model"
 )
 
 var (
@@ -41,6 +54,7 @@ type HybridSearchRequest struct {
 type HybridSearchResult struct {
 	ModelID   int64              `json:"model_id"`
 	ModelName string             `json:"model_name"`
+	Status    SearchStatus       `json:"status"`
 	Items     []HybridSearchItem `json:"items"`
 }
 
@@ -89,6 +103,12 @@ func (searcher *HybridSearcher) HybridSearch(ctx context.Context, request Hybrid
 	if request.Query == "" {
 		return HybridSearchResult{}, ErrHybridSearchQueryRequired
 	}
+	if isClearlyOutOfScope(request.Query) {
+		return HybridSearchResult{
+			Status: SearchStatusOutOfScope,
+			Items:  []HybridSearchItem{},
+		}, nil
+	}
 
 	queries := database.New(searcher.db)
 
@@ -128,7 +148,9 @@ func (searcher *HybridSearcher) HybridSearch(ctx context.Context, request Hybrid
 		ModelID:        model.ID,
 		CandidateLimit: int32(request.CandidateLimit),
 		RrfK:           float64(defaultHybridSearchRRFK),
-		LimitCount:     int32(request.Limit),
+		// Inspect enough fused results to include the nearest semantic hit,
+		// even when many lexical/semantic overlaps rank ahead of it.
+		LimitCount: int32(request.CandidateLimit),
 	})
 	if err != nil {
 		return HybridSearchResult{}, fmt.Errorf("run hybrid search: %w", err)
@@ -154,11 +176,35 @@ func (searcher *HybridSearcher) HybridSearch(ctx context.Context, request Hybrid
 		})
 	}
 
+	status := classifySearchStatus(model.ModelName, items)
+	if status == SearchStatusNoRelevantMaterial {
+		items = items[:0]
+	} else if len(items) > request.Limit {
+		items = items[:request.Limit]
+	}
+
 	return HybridSearchResult{
 		ModelID:   model.ID,
 		ModelName: model.ModelName,
+		Status:    status,
 		Items:     items,
 	}, nil
+}
+
+func classifySearchStatus(modelName string, items []HybridSearchItem) SearchStatus {
+	if modelName != embeddingModelAllMiniLML6V2 {
+		return SearchStatusUncalibrated
+	}
+	bestDistance := 2.0
+	for _, item := range items {
+		if item.SemanticRank > 0 && item.SemanticDistance < bestDistance {
+			bestDistance = item.SemanticDistance
+		}
+	}
+	if bestDistance > maxRelevantSemanticDistance {
+		return SearchStatusNoRelevantMaterial
+	}
+	return SearchStatusNeedsEvidence
 }
 
 func normalizeHybridSearchRequest(request HybridSearchRequest) HybridSearchRequest {

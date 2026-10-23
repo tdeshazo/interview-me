@@ -94,11 +94,26 @@ func (ingester *Ingester) IngestQuestionAnswerPairs(ctx context.Context, pairs [
 		if err := validatePair(pair); err != nil {
 			return nil, fmt.Errorf("pair %d: %w", pairIndex, err)
 		}
+		question := strings.TrimSpace(pair.Question)
+		answer := strings.TrimSpace(pair.Answer)
+
+		existing, err := queries.GetQuestionAnswerPairForImport(ctx, pair.ID)
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			return nil, fmt.Errorf("load conversation for source item %d: %w", pair.ID, err)
+		}
+		if err == nil && existing.Question == question && existing.Answer == answer && existing.ChunkCount > 0 {
+			results = append(results, IngestResult{
+				ConversationID: existing.ID,
+				SourceItemID:   pair.ID,
+				ChunkCount:     int(existing.ChunkCount),
+			})
+			continue
+		}
 
 		conversation, err := queries.UpsertQuestionAnswerPair(ctx, database.UpsertQuestionAnswerPairParams{
 			SourceItemID: pair.ID,
-			Question:     strings.TrimSpace(pair.Question),
-			Answer:       strings.TrimSpace(pair.Answer),
+			Question:     question,
+			Answer:       answer,
 		})
 		if err != nil {
 			return nil, fmt.Errorf("upsert conversation for source item %d: %w", pair.ID, err)

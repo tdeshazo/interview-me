@@ -76,6 +76,7 @@ func TestHandleHybridSearchReturnsResults(t *testing.T) {
 		result: indexer.HybridSearchResult{
 			ModelID:   3,
 			ModelName: "bge-small-en-v1.5",
+			Status:    indexer.SearchStatusNeedsEvidence,
 			Items: []indexer.HybridSearchItem{
 				{
 					ChunkID:        11,
@@ -116,6 +117,9 @@ func TestHandleHybridSearchReturnsResults(t *testing.T) {
 
 	if response.ModelName != "bge-small-en-v1.5" {
 		t.Fatalf("expected model name to round-trip, got %q", response.ModelName)
+	}
+	if response.Status != indexer.SearchStatusNeedsEvidence {
+		t.Fatalf("expected search status to round-trip, got %q", response.Status)
 	}
 
 	if len(response.Items) != 1 || response.Items[0].ConversationID != 7 {

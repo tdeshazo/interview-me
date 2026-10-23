@@ -1,3 +1,17 @@
+-- name: GetQuestionAnswerPairForImport :one
+SELECT
+    conversations.id,
+    conversations.question,
+    conversations.answer,
+    (
+        SELECT COUNT(*)::integer
+        FROM retrieval_chunks
+        WHERE conversation_id = conversations.id
+    ) AS chunk_count
+FROM interview_conversations AS conversations
+WHERE conversations.source_item_id = $1
+FOR UPDATE OF conversations;
+
 -- name: UpsertQuestionAnswerPair :one
 WITH upserted_conversation AS (
     INSERT INTO interview_conversations (

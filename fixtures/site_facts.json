@@ -1,0 +1,167 @@
+[
+  {
+    "id": -200000001,
+    "question": "Who is Travis DeShazo and where is he based?",
+    "answer": "Travis DeShazo describes himself as a scientist, software engineer, and problem solver based in New Jersey, USA. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000002,
+    "question": "What is Travis DeShazo's current role and when did he start?",
+    "answer": "The site lists Travis as Senior Solutions Architect at Addison Group, starting in April 2026. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000003,
+    "question": "What kind of work does Travis DeShazo focus on?",
+    "answer": "He focuses on backend architecture, data integration, and reliable production systems. His site describes turning fragmented operational and laboratory data into systems that improve decision speed and traceability. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000004,
+    "question": "How did Travis DeShazo move into software engineering?",
+    "answer": "He began in lubricant base stocks process and separations, then moved into software engineering. His site describes building API-driven services and ETL pipelines for laboratory and pilot-plant research operations. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000005,
+    "question": "What was Travis DeShazo's software engineering role at ExxonMobil?",
+    "answer": "From May 2024 to April 2026, Travis was a Technical Software Engineer at ExxonMobil Technology and Engineering Company in Annandale, New Jersey. He was one of two software engineers supporting pilot-plant and laboratory research applications and data integrations. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000006,
+    "question": "What was Travis DeShazo's distillation leadership role?",
+    "answer": "From August 2022 to April 2024, Travis served as Distillation Lead at ExxonMobil Technology and Engineering Company. He led global crude assay distillation operations and a team of five technicians while driving automation and process improvements. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000007,
+    "question": "When did Travis DeShazo begin doing software engineering alongside distillation leadership?",
+    "answer": "His site says his scope expanded in November 2023 to a split role covering distillation leadership and software engineering. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000008,
+    "question": "What work did Travis DeShazo do as a senior research technician?",
+    "answer": "From 2018 to July 2022, Travis was a Senior Research Technician at ExxonMobil. He worked on base-stock refining research, including solvent extraction, dewaxing, de-asphalting, and global crude and lube assays, while pursuing automation improvements. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000009,
+    "question": "When did Travis DeShazo start at ExxonMobil?",
+    "answer": "Travis began as an ExxonMobil contractor in 2013 and was hired full time as a Research Technician in May 2014. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000010,
+    "question": "What was Travis DeShazo's internship before ExxonMobil?",
+    "answer": "He completed a process development internship at Henkel in New Jersey in 2012. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000011,
+    "question": "What did Travis DeShazo study at Rowan University?",
+    "answer": "Travis graduated from Rowan University in December 2012 with a Bachelor of Science in Chemistry and a minor in Physics. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000012,
+    "question": "What did Travis DeShazo study at Boot.dev?",
+    "answer": "He completed Boot.dev's Back-end Developer Path Certificate in February 2026. His site lists Python, Go, SQL, HTTP APIs, Docker, and AWS fundamentals among the coursework. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000013,
+    "question": "How did Travis DeShazo use software for chemical inventory and sample disposal?",
+    "answer": "At ExxonMobil, Travis developed Python inventory and ETL workflows supporting the compliant disposal of 475,000 gallons of research samples. His site credits the work with significant annual storage and personnel savings. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000014,
+    "question": "What annual savings does Travis DeShazo attribute to automation and sample-disposal work?",
+    "answer": "His résumé reports $696,000 per year in savings from Python chemical inventory tools and ETL pipelines supporting compliant disposal of 475,000 gallons of research samples: $300,000 in storage costs and $396,000 in labor costs. The current site also reports the $696,000 annual total. Sources: https://travis.deshazo.dev/ and https://travis.deshazo.dev/files/Travis_DeShazo_Resume.pdf"
+  },
+  {
+    "id": -200000015,
+    "question": "What platform did Travis DeShazo modernize at ExxonMobil?",
+    "answer": "He modernized a legacy data platform supporting hydroprocessing process research into an API-driven ASP.NET Core and SQL Server stack. His site reports a 65% improvement in response time. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000016,
+    "question": "What laboratory and process data systems has Travis DeShazo integrated?",
+    "answer": "He integrated LIMS and OPC-HDA process historian data into purpose-built applications and dashboards for research and pilot-plant teams, including real-time metrics. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000017,
+    "question": "What research operations did Travis DeShazo's data platform support?",
+    "answer": "His résumé says he led development and maintenance of a laboratory and pilot-plant data platform supporting experiment organization and traceability across 20 hydroprocessing pilot units, with 30 users in the United States and Malaysia. The current site describes this as ExxonMobil work before his departure in April 2026. Sources: https://travis.deshazo.dev/ and https://travis.deshazo.dev/files/Travis_DeShazo_Resume.pdf"
+  },
+  {
+    "id": -200000018,
+    "question": "How did Travis DeShazo validate LIMS integrations?",
+    "answer": "As Distillation Lead, Travis developed a Python SDK and test framework that his résumé says validated 100% of new in-house LIMS API connections, addressing undocumented gaps. Source: https://travis.deshazo.dev/files/Travis_DeShazo_Resume.pdf"
+  },
+  {
+    "id": -200000019,
+    "question": "How did Travis DeShazo improve pilot-plant feedback and processing time?",
+    "answer": "His site says automation upgrades and equipment repurposing accelerated pilot-plant feedback from more than 24 hours to near real time and reduced processing time by 25%. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000020,
+    "question": "What patent did Travis DeShazo co-invent?",
+    "answer": "His site credits him as a co-inventor of a solvent extraction process for vacuum residue, U.S. Patent 11,801,454. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000021,
+    "question": "What programming languages does Travis DeShazo list?",
+    "answer": "His site lists Python, Go, C#, Visual Basic, and JavaScript among his programming languages. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000022,
+    "question": "What backend and data technologies does Travis DeShazo list?",
+    "answer": "His site lists ASP.NET Core, Flask, FastAPI, Microsoft SQL Server, PostgreSQL, SQLite, Entity Framework, and sqlc, alongside ETL and REST APIs. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000023,
+    "question": "What AI work and interests does Travis DeShazo describe?",
+    "answer": "His site lists applied AI interests in RAG and API integrations, with OpenAI and Gemini APIs and sentence transformers among the technologies he has worked with. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000024,
+    "question": "What was Travis DeShazo's GPT-2 Religion A.I. project?",
+    "answer": "In a 2020–2021 personal project, he trained a GPT-2 model on curated religious and philosophical texts, then released a Twitter bot generating pseudo-biblical and philosophical-style text. His site describes learning Python and gaining experience with data preparation, training, and output evaluation through the project. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000025,
+    "question": "What kinds of collaboration and leadership experience does Travis DeShazo describe?",
+    "answer": "His site describes leading a team of five technicians and partnering with researchers, managers, and engineers to drive adoption of automation and data solutions. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000026,
+    "question": "What technical opportunities is Travis DeShazo interested in?",
+    "answer": "His site says he is open to software engineering opportunities and collaborations in backend systems, laboratory informatics, and data integration. Source: https://travis.deshazo.dev/"
+  },
+  {
+    "id": -200000027,
+    "question": "What specific response-time result came from Travis DeShazo’s platform modernization?",
+    "answer": "His résumé says he designed and implemented REST endpoints while modernizing a legacy data platform to ASP.NET Core and SQL Server, reducing response time by 65% and improving portability, extensibility, and maintainability. Source: https://travis.deshazo.dev/files/Travis_DeShazo_Resume.pdf"
+  },
+  {
+    "id": -200000028,
+    "question": "How many hydroprocessing pilot units and users did Travis DeShazo’s platform support?",
+    "answer": "His résumé reports that the platform supported experiment organization and traceability across 20 hydroprocessing pilot units for 30 users in the United States and Malaysia. Source: https://travis.deshazo.dev/files/Travis_DeShazo_Resume.pdf"
+  },
+  {
+    "id": -200000029,
+    "question": "What result did Travis DeShazo report for raw-material processing during his distillation work?",
+    "answer": "His résumé reports a 50% reduction in raw-material processing time through internal metrics models, streamlined workflows, and alignment of business partner priorities with technical feasibility. Source: https://travis.deshazo.dev/files/Travis_DeShazo_Resume.pdf"
+  },
+  {
+    "id": -200000030,
+    "question": "What throughput result did Travis DeShazo report for distillation operations?",
+    "answer": "His résumé reports a 30% increase in distillation throughput from commissioning automated solutions and deploying custom routines. Source: https://travis.deshazo.dev/files/Travis_DeShazo_Resume.pdf"
+  },
+  {
+    "id": -200000031,
+    "question": "How did Travis DeShazo promote automation across the site?",
+    "answer": "His résumé says he demonstrated sensors and actuators at internal fairs, helping drive adoption of automation across departments and improve visibility into previously siloed processes. Source: https://travis.deshazo.dev/files/Travis_DeShazo_Resume.pdf"
+  },
+  {
+    "id": -200000032,
+    "question": "Which applications did Travis DeShazo use for laboratory dashboards and real-time metrics?",
+    "answer": "His résumé describes integrating LIMS and OPC-HDA historian data into applications and dashboards with Python, Flask, and Streamlit for real-time metrics. Source: https://travis.deshazo.dev/files/Travis_DeShazo_Resume.pdf"
+  },
+  {
+    "id": -200000033,
+    "question": "Does Travis DeShazo’s linked résumé show his departure from ExxonMobil?",
+    "answer": "No. The linked résumé still lists ExxonMobil as his present employer and does not include his April 2026 departure. His current website says he left ExxonMobil in April 2026 and started as Senior Solutions Architect at Addison Group that month. Sources: https://travis.deshazo.dev/files/Travis_DeShazo_Resume.pdf and https://travis.deshazo.dev/"
+  }
+]
